@@ -1,0 +1,51 @@
+.container {
+  @apply absolute left-1/2 top-5 px-4 py-3 flex rounded-2xl;
+  transform: translateX(-50%);
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+.toolItem {
+  @apply flex justify-center items-center text-xl p-3 mr-2 last:mr-0 cursor-pointer rounded-xl;
+  color: #e2e8f0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.toolItem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  padding: 2px;
+  background: linear-gradient(135deg, transparent, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toolItem:hover {
+  background: rgba(168, 85, 247, 0.2);
+  color: #00d4ff;
+  transform: translateY(-2px);
+}
+
+.toolItem:hover::before {
+  background: linear-gradient(135deg, #00d4ff, #a855f7);
+  opacity: 1;
+}
+
+.toolItem.active {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.3));
+  color: #00d4ff;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.toolItem.active::before {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  opacity: 1;
+}
